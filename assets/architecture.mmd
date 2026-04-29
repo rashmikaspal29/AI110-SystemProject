@@ -1,0 +1,22 @@
+flowchart TD
+    A["User types a question\nin Streamlit app"] --> B["ask_pawpal(question, owner)\npawpal_ai.py"]
+
+    B --> C["search_facts(question)\nKeyword search"]
+    C --> D["PET_FACTS knowledge base\n13 pet care entries"]
+    D --> E["Returns up to 3\nmatching facts"]
+
+    B --> F["owner.getAllTasks()\nGet current schedule"]
+    F --> G["Pet task list\nname · time · priority"]
+
+    E --> H["Build prompt:\nfacts + schedule + question"]
+    G --> H
+
+    H --> I["Claude API\nclaude-sonnet-4-6"]
+    I --> J["AI Answer"]
+
+    J --> K["Streamlit UI\ndisplays answer + sources"]
+
+    style A fill:#dbeafe,stroke:#2563eb
+    style I fill:#fef3c7,stroke:#d97706
+    style K fill:#d1fae5,stroke:#059669
+    style D fill:#ede9fe,stroke:#7c3aed
